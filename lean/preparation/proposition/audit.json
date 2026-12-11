@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Evaluation at zero and at any other real point satisfies this normalization. The source imposes no exclusion of these cases.",
+      "clause": "normalized-real-dual",
+      "conclusion": "The subsequent interval assertion must hold for every functional passing this normalization test.",
+      "definitions": "The polynomial type represents the real polynomial ring, and the linear-map type enforces real linearity.",
+      "dependencies": "Only Mathlib real polynomials, real linear maps and their multiplicative identity occur in this outer binder.",
+      "hypotheses": "The only hypothesis on the base functional is that its value on the constant polynomial one is one.",
+      "nonvacuity": "Evaluation at zero supplies a normalized base functional, so the quantified class contains an explicit example.",
+      "quantifiers": "The outer universal quantifier covers every real-linear map from real polynomials to the reals.",
+      "scope_and_credit": "Chammam's introduction on printed page one gives this full real dual and its normalization for the question on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included and yields one because the zeroth monomial is the constant polynomial one.",
+      "clause": "ordinary-raw-moments",
+      "conclusion": "The real formal series built from these coefficients is the ordinary generating series of the moments in Section Two.",
+      "definitions": "The coefficient at index n is the functional applied to the nth power of the indeterminate, with no factorial denominator.",
+      "dependencies": "Mathlib's formal power series constructor assigns the given coefficients and the polynomial indeterminate supplies the monomials.",
+      "hypotheses": "Normalization supplies the constant coefficient one through the moment at degree zero. No analytic convergence is required.",
+      "nonvacuity": "A real-linear map supplies a coefficient at every index, even for functionals with higher moments all zero.",
+      "quantifiers": "A moment coefficient is specified at every natural index, including zero, for each normalized base functional.",
+      "scope_and_credit": "Chammam defines this series on printed page two of the first preprint version and uses the full ordinary coefficient sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition is valid at zero and for negative exponents as well. The positivity set separately restricts membership to nonnegative exponents.",
+      "clause": "all-real-cauchy-powers",
+      "conclusion": "The resulting linear functional has the stated powered moment series. Its values on the monomial basis determine it uniquely.",
+      "definitions": "The exponent scales the formal logarithm of the moment series. Formal substitution then applies the exponential, and basis extension realizes its coefficients as monomial values.",
+      "dependencies": "The construction uses Mathlib formal logarithm, real scalar multiplication, substitution into the formal exponential, and linear extension along the polynomial monomial basis.",
+      "hypotheses": "The original series has constant term one. Its formal logarithm has zero constant term, which makes formal substitution into the exponential valid.",
+      "nonvacuity": "The constant-term condition follows uniformly from normalization, so the construction applies for every quantified base functional and every real exponent.",
+      "quantifiers": "The construction takes any real exponent and assigns one linear functional using all natural-indexed coefficients.",
+      "scope_and_credit": "The introduction and Lemmas Two dot One and Two dot Three of Chammam's preprint identify this power. The cited work of Marcellán and Sfaxi supplies the Cauchy exponential background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities admit exponent zero and any feasible endpoint that vanishes on a nonzero square, as the examples in Section Six illustrate.",
+      "clause": "positive-on-every-square",
+      "conclusion": "The Lean conjunction translates the entire membership test. It permits vanishing square values, in agreement with positivity.",
+      "definitions": "The positivity set uses nonnegative exponents and nonnegative values of the powered functional on polynomial squares.",
+      "dependencies": "The test uses the locally defined Cauchy power, the order on the real numbers and the usual multiplication of polynomials.",
+      "hypotheses": "An exponent belongs precisely when it satisfies both the nonnegative exponent condition and the nonnegative square-value condition.",
+      "nonvacuity": "The exponent zero is feasible by evaluation at zero, so the set is nonempty for every normalized base functional.",
+      "quantifiers": "Membership is tested at a real exponent and quantifies over every real polynomial, including the zero polynomial.",
+      "scope_and_credit": "This is the positivity set in the introduction. The paper separately uses positive exponents and strict positivity on nonzero squares for the positive-definiteness set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero exponent and the zero polynomial both occur in the membership test with weak inequalities.",
+      "clause": "zero-power-boundary",
+      "conclusion": "Zero belongs to the positivity set automatically from its definition and the power construction, as stated in the Introduction.",
+      "definitions": "Scaling the logarithm by zero makes the formal exponential the constant series one. The corresponding functional is evaluation at zero.",
+      "dependencies": "This consequence uses the constant term of the formal exponential, the monomial basis and the fact that real squares are nonnegative.",
+      "hypotheses": "The zero exponent meets the nonnegative exponent condition. For every polynomial, its square evaluated at zero is nonnegative.",
+      "nonvacuity": "This derivation gives a feasible exponent for every input functional and explains why the source's interval question concerns a nonempty set.",
+      "quantifiers": "For every normalized functional, the special exponent zero is tested against all real polynomial squares.",
+      "scope_and_credit": "Chammam gives the zero-power observation on printed page one. The frozen target encodes it as a consequence of the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints and equality of the middle point with an endpoint are allowed. The condition also covers unbounded intervals and singletons.",
+      "clause": "interval-between-two-members",
+      "conclusion": "The proposition asserts membership of the middle exponent. This is the affirmative direction of the original yes-or-no question.",
+      "definitions": "An interval in the real line is order-convex. Membership of two endpoints requires membership of every intermediate real point.",
+      "dependencies": "The conclusion uses only the defined positivity set and real order. Closedness and finite-supremum attainment are not premises.",
+      "hypotheses": "Both endpoints belong to the same positivity set and the middle point is weakly ordered between them. No boundedness or moment inequality is assumed.",
+      "nonvacuity": "There is always a feasible exponent at zero, and evaluation at zero as base functional has the entire nonnegative real half-line as its positivity set.",
+      "quantifiers": "Every triple of real exponents is tested for each normalized real-linear functional under the outer universal quantifier.",
+      "scope_and_credit": "This is Wathek Chammam's general Question Seven dot Four on printed page nine. The separate attainment classification in Question Seven dot Five supplies no interval assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91fc6b5ce0b8ecfb27218dc0f358047377e4bebdd1f89a519b12edd18500e11b",
+  "repository": "lean4human/L4H-20261211-082714-CC0D-ChammamCauchyPositivitySetInterval",
+  "reviewer_operation": "site-review-FdvsIPnyrSflhqaAm4q3uaUQjlimjxqUovKngZ30yiw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the real-linear domain and its sole normalization, all ordinary moment coefficients, the Cauchy power at every real exponent, positivity on all squares at nonnegative exponents, the zero boundary and the full order-convexity assertion for every normalized input. This is exactly the general Question Seven dot Four as interpreted by the Introduction and Section Two. The Hermite-specific subquestions and the separate Question Seven dot Five have their own predicates and supply no omitted hypothesis.",
+  "source_digest": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442",
+  "target_id": "proposition"
+}

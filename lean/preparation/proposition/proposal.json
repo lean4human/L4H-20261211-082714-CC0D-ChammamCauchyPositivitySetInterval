@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The functional $w$ is arbitrary subject to $w(1)=1$.",
+      "id": "normalized-real-dual",
+      "lean_fragment": "∀ w : Polynomial ℝ →ₗ[ℝ] ℝ, w 1 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its ordinary formal moment series is $G_w(t)=\\sum_{n\\ge 0}w(x^n)t^n$.",
+      "id": "ordinary-raw-moments",
+      "lean_fragment": "let momentSeries : PowerSeries ℝ :=\n      PowerSeries.mk (fun n : ℕ => w (Polynomial.X ^ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $\\lambda$, the Cauchy power $w^\\lambda$ is the unique real-linear functional with moment series\n$$\nG_{w^\\lambda}(t)=\\exp\\!\\bigl(\\lambda\\log G_w(t)\\bigr)\\quad\\text{in }\\mathbb{R}[[t]].\n$$",
+      "id": "all-real-cauchy-powers",
+      "lean_fragment": "let cauchyPower : ℝ → (Polynomial ℝ →ₗ[ℝ] ℝ) := fun s =>\n      let poweredSeries : PowerSeries ℝ :=\n        (PowerSeries.exp ℝ).subst (s • PowerSeries.logOf momentSeries)\n      (Polynomial.basisMonomials ℝ).constr ℝ\n        (fun n : ℕ => PowerSeries.coeff n poweredSeries)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_p(w)=\\{\\lambda\\in\\mathbb{R}:\\lambda\\ge 0\\ \\text{and}\\ w^\\lambda(p^2)\\ge 0\\ \\text{for every}\\ p\\in\\mathbb{R}[x]\\}.",
+      "id": "positive-on-every-square",
+      "lean_fragment": "let positivitySet : Set ℝ :=\n      {s | 0 ≤ s ∧ ∀ p : Polynomial ℝ, 0 ≤ cauchyPower s (p ^ 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent zero is included and gives $w^0(p)=p(0)$ for every polynomial $p$.",
+      "id": "zero-power-boundary",
+      "lean_fragment": "(PowerSeries.exp ℝ).subst (s • PowerSeries.logOf momentSeries)\n      (Polynomial.basisMonomials ℝ).constr ℝ\n        (fun n : ℕ => PowerSeries.coeff n poweredSeries)\n    let positivitySet : Set ℝ :=\n      {s | 0 ≤ s ∧ ∀ p : Polynomial ℝ, 0 ≤ cauchyPower s (p ^ 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $I_p(w)$ an interval for every such $w$? In other words, must $b\\in I_p(w)$ whenever $a,c\\in I_p(w)$ and $a\\le b\\le c$ for real $a,b,c$?",
+      "id": "interval-between-two-members",
+      "lean_fragment": "∀ a b c : ℝ, a ∈ positivitySet → c ∈ positivitySet →\n      a ≤ b → b ≤ c → b ∈ positivitySet",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a1c48a7f444917c1d46f11712849b9066fc6c3a",
+  "reading": {
+    "en": {
+      "contribution": "The manuscript translates the general interval question into membership of every intermediate exponent between two feasible real exponents. It keeps the ordinary formal moments and allows a powered functional to vanish on a nonzero square.",
+      "credit": "Wathek Chammam poses the general interval question in the first version of his preprint. He credits R. Sfaxi for the positivity index and cites Sfaxi for the Hermite interval assertion. He cites F. Marcellán and R. Sfaxi for the Cauchy exponential.",
+      "motivation": "Chammam's examples have interval-shaped positivity sets. If every normalized functional had an interval of feasible exponents, closedness and feasibility of zero would let the positivity index determine that entire set.",
+      "statement": "For each normalized real-linear functional $w:\\mathbb{R}[x]\\to\\mathbb{R}$, define its positivity set by\n$$\nI_p(w)=\\{\\lambda\\in\\mathbb{R}:\\lambda\\ge 0\\ \\text{and}\\ w^\\lambda(p^2)\\ge 0\\ \\text{for every}\\ p\\in\\mathbb{R}[x]\\}.\n$$\nIs $I_p(w)$ an interval for every such $w$? In other words, must $b\\in I_p(w)$ whenever $a,c\\in I_p(w)$ and $a\\le b\\le c$ for real $a,b,c$?",
+      "title": "Chammam’s question on whether Cauchy positivity sets are intervals"
+    },
+    "zh": {
+      "contribution": "本稿把原文的一般区间问题写成两个可行实指数之间的每个指数仍可行，保留普通形式矩级数，也允许柯西幂泛函在非零多项式的平方上取零。",
+      "credit": "Wathek Chammam 在预印本第一版提出一般区间问题。原文将正性指数归功于 R. Sfaxi，并引述他对 Hermite 情形的区间断言。柯西指数的背景引自 F. Marcellán 与 R. Sfaxi。",
+      "motivation": "Chammam 给出的例子都有区间形状的正性集合。若任意归一化泛函的正性集合都是区间，结合闭性与零指数的可行性，正性指数就能确定整个集合。",
+      "statement": "对每个归一化的实线性泛函 $w:\\mathbb{R}[x]\\to\\mathbb{R}$，定义其正性集合为\n$$\nI_p(w)=\\{\\lambda\\in\\mathbb{R}:\\lambda\\ge 0\\ \\text{且对所有}\\ p\\in\\mathbb{R}[x]\\ \\text{均有}\\ w^\\lambda(p^2)\\ge 0\\}.\n$$\n对每个这样的 $w$，$I_p(w)$ 是否总是区间？换言之，对任意实数 $a,b,c$，若 $a,c\\in I_p(w)$ 且 $a\\le b\\le c$，是否必有 $b\\in I_p(w)$？",
+      "title": "Chammam 关于柯西幂的正性集合是否总为区间的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082714-CC0D-ChammamCauchyPositivitySetInterval",
+  "review_scope": {
+    "boundary_cases": "Exponent zero is always feasible. Endpoints may coincide, and a powered functional may vanish on a nonzero square. The test also covers singleton and unbounded intervals.",
+    "correspondence": {
+      "conclusion": "The intermediate exponent must be feasible. This preserves the affirmative universal interval assertion that the question asks to establish or refute.",
+      "correspondence": "The frozen file constructs the raw moment series and its powered coefficients by formal substitution, extends them linearly on the monomials, and tests intermediate membership in the nonnegative positivity set.",
+      "definitions": "The Introduction and Section Two fix the normalized real polynomial dual, its ordinary moment series, the real Cauchy powers and positivity on every polynomial square.",
+      "hypotheses": "The base functional is arbitrary subject to normalization. Both chosen endpoints are feasible and the intermediate real exponent lies weakly between them.",
+      "reviewer": "site-review-FdvsIPnyrSflhqaAm4q3uaUQjlimjxqUovKngZ30yiw",
+      "scope": "The target covers the full original general question. Hermite-specific questions, positive-definiteness and the attainment classification address other scopes.",
+      "source_statement": "Wathek Chammam asks in Question Seven dot Four, Section Seven, printed page nine of the first preprint version, whether the positivity set is always an interval."
+    },
+    "dependencies": "The target imports Mathlib for polynomials, real linear maps and formal power series. It contains no assumption from the separate Trureturing attainment result.",
+    "domains": "The coefficient field, polynomial functional codomain and exponent line are real. The moment degree ranges through the natural numbers starting at zero.",
+    "nonvacuity": "Evaluation at zero is a normalized base functional. Independently of the base functional chosen, its zeroth Cauchy power evaluates at zero and is positive.",
+    "preparer": "site-publication-5a1c48a7f444917c1d46f11712849b9066fc6c3a",
+    "reviewer": "site-review-FdvsIPnyrSflhqaAm4q3uaUQjlimjxqUovKngZ30yiw",
+    "source_sha256": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442",
+    "target_digest": "346caea101a336b5888823b7b6defbee1ce8fedaf37c3b12013208d5c23aaeb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wathek Chammam"
+    ],
+    "locator": "Question Seven dot Four in Section Seven, printed page nine of the first arXiv version",
+    "path": "README.md",
+    "prior_credit": "Wathek Chammam poses the general question. He credits R. Sfaxi for the positivity index and cites Sfaxi for the Hermite interval assertion. He cites F. Marcellán and R. Sfaxi for the Cauchy exponential.",
+    "revision": "5a1c48a7f444917c1d46f11712849b9066fc6c3a",
+    "sha256": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442"
+  },
+  "source_digest": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442",
+  "sources": {
+    "README.md": {
+      "sha256": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ w : Polynomial ℝ →ₗ[ℝ] ℝ, w 1 = 1 →\n    let momentSeries : PowerSeries ℝ :=\n      PowerSeries.mk (fun n : ℕ => w (Polynomial.X ^ n))\n    let cauchyPower : ℝ → (Polynomial ℝ →ₗ[ℝ] ℝ) := fun s =>\n      let poweredSeries : PowerSeries ℝ :=\n        (PowerSeries.exp ℝ).subst (s • PowerSeries.logOf momentSeries)\n      (Polynomial.basisMonomials ℝ).constr ℝ\n        (fun n : ℕ => PowerSeries.coeff n poweredSeries)\n    let positivitySet : Set ℝ :=\n      {s | 0 ≤ s ∧ ∀ p : Polynomial ℝ, 0 ≤ cauchyPower s (p ^ 2)}\n    ∀ a b c : ℝ, a ∈ positivitySet → c ∈ positivitySet →\n      a ≤ b → b ≤ c → b ∈ positivitySet\n",
+    "state": "preparing",
+    "target_digest": "346caea101a336b5888823b7b6defbee1ce8fedaf37c3b12013208d5c23aaeb3"
+  },
+  "target_id": "proposition"
+}
