@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082714-CC0D-ChammamCauchyPositivitySetInterval",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each normalized real-linear functional $w:\\mathbb{R}[x]\\to\\mathbb{R}$, define its positivity set by\n$$\nI_p(w)=\\{\\lambda\\in\\mathbb{R}:\\lambda\\ge 0\\ \\text{and}\\ w^\\lambda(p^2)\\ge 0\\ \\text{for every}\\ p\\in\\mathbb{R}[x]\\}.\n$$\nIs $I_p(w)$ an interval for every such $w$? In other words, must $b\\in I_p(w)$ whenever $a,c\\in I_p(w)$ and $a\\le b\\le c$ for real $a,b,c$?",
+          "title": "Chammam’s question on whether Cauchy positivity sets are intervals",
+          "value": "The question asks whether positivity at two nonnegative Cauchy exponents forces positivity at every exponent between them for every normalized polynomial functional. An affirmative answer would make the positivity index determine the full positivity set, using closedness and the feasibility of zero."
+        },
+        "zh": {
+          "statement": "对每个归一化的实线性泛函 $w:\\mathbb{R}[x]\\to\\mathbb{R}$，定义其正性集合为\n$$\nI_p(w)=\\{\\lambda\\in\\mathbb{R}:\\lambda\\ge 0\\ \\text{且对所有}\\ p\\in\\mathbb{R}[x]\\ \\text{均有}\\ w^\\lambda(p^2)\\ge 0\\}.\n$$\n对每个这样的 $w$，$I_p(w)$ 是否总是区间？换言之，对任意实数 $a,b,c$，若 $a,c\\in I_p(w)$ 且 $a\\le b\\le c$，是否必有 $b\\in I_p(w)$？",
+          "title": "Chammam 关于柯西幂的正性集合是否总为区间的问题",
+          "value": "本题询问：对任意归一化的多项式线性泛函，若两个非负实指数的柯西幂都具有正性，它们之间的每个指数是否也具有正性。由于正性集合是闭集且包含零，若答案为是，正性指数便可确定整个正性集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wathek Chammam"
+        ],
+        "locator": "Question Seven dot Four in Section Seven, printed page nine of the first arXiv version",
+        "path": "README.md",
+        "prior_credit": "Wathek Chammam poses the general question. He credits R. Sfaxi for the positivity index and cites Sfaxi for the Hermite interval assertion. He cites F. Marcellán and R. Sfaxi for the Cauchy exponential.",
+        "revision": "5a1c48a7f444917c1d46f11712849b9066fc6c3a",
+        "sha256": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442"
+      },
+      "state": "preparing",
+      "target_digest": "346caea101a336b5888823b7b6defbee1ce8fedaf37c3b12013208d5c23aaeb3"
+    }
+  }
 }
