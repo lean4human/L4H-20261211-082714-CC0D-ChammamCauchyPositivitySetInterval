@@ -24,6 +24,30 @@
           "value": "本题询问：对任意归一化的多项式线性泛函，若两个非负实指数的柯西幂都具有正性，它们之间的每个指数是否也具有正性。由于正性集合是闭集且包含零，若答案为是，正性指数便可确定整个正性集合。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent zero is always feasible. Endpoints may coincide, and a powered functional may vanish on a nonzero square. The test also covers singleton and unbounded intervals.",
+        "correspondence": {
+          "conclusion": "The intermediate exponent must be feasible. This preserves the affirmative universal interval assertion that the question asks to establish or refute.",
+          "correspondence": "The frozen file constructs the raw moment series and its powered coefficients by formal substitution, extends them linearly on the monomials, and tests intermediate membership in the nonnegative positivity set.",
+          "definitions": "The Introduction and Section Two fix the normalized real polynomial dual, its ordinary moment series, the real Cauchy powers and positivity on every polynomial square.",
+          "hypotheses": "The base functional is arbitrary subject to normalization. Both chosen endpoints are feasible and the intermediate real exponent lies weakly between them.",
+          "reviewer": "site-review-FdvsIPnyrSflhqaAm4q3uaUQjlimjxqUovKngZ30yiw",
+          "scope": "The target covers the full original general question. Hermite-specific questions, positive-definiteness and the attainment classification address other scopes.",
+          "source_statement": "Wathek Chammam asks in Question Seven dot Four, Section Seven, printed page nine of the first preprint version, whether the positivity set is always an interval."
+        },
+        "dependencies": "The target imports Mathlib for polynomials, real linear maps and formal power series. It contains no assumption from the separate Trureturing attainment result.",
+        "domains": "The coefficient field, polynomial functional codomain and exponent line are real. The moment degree ranges through the natural numbers starting at zero.",
+        "evidence": {
+          "audit_sha256": "f3cff3aaa5c4050ec0dc35797a8ffdb30480b3fba11bcb8872d7a0ba03fd48e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91fc6b5ce0b8ecfb27218dc0f358047377e4bebdd1f89a519b12edd18500e11b"
+        },
+        "nonvacuity": "Evaluation at zero is a normalized base functional. Independently of the base functional chosen, its zeroth Cauchy power evaluates at zero and is positive.",
+        "preparer": "site-publication-5a1c48a7f444917c1d46f11712849b9066fc6c3a",
+        "reviewer": "site-review-FdvsIPnyrSflhqaAm4q3uaUQjlimjxqUovKngZ30yiw",
+        "source_sha256": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442",
+        "target_digest": "346caea101a336b5888823b7b6defbee1ce8fedaf37c3b12013208d5c23aaeb3"
+      },
       "source": {
         "authors": [
           "Wathek Chammam"
@@ -34,7 +58,7 @@
         "revision": "5a1c48a7f444917c1d46f11712849b9066fc6c3a",
         "sha256": "58a15a9122a38e1d447e01551f38f786bde580edf88ea952e078b734771a6442"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "346caea101a336b5888823b7b6defbee1ce8fedaf37c3b12013208d5c23aaeb3"
     }
   }
